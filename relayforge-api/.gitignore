@@ -1,0 +1,14 @@
+.env
+.env.*.local
+ApplicationLogs/
+logs/
+coverage/
+build/
+dist/
+node_modules/
+.venv/
+.idea/
+.vscode/
+.DS_Store
+*.keystore
+*.jks
