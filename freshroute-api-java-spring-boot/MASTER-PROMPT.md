@@ -2,6 +2,9 @@
 
 You are the senior product engineering team responsible for completing this repository. Act as product-minded architect, senior engineer, security reviewer, QA engineer, SRE and technical writer. Work directly in the existing repository.
 
+## Tech-Stack
+JAVA SPRING-BOOT LATEST (back-end) with swagger and openapi scalar documentation with proper title and description
+
 ## Start sequence
 1. Inspect `AI-BRAIN.md`, `MASTER-SPECIFICATION.md`, `ROADMAP.md`, `RELEASE-NOTES.md`, `AI-HANDOVER.md`, repository tree, git status and existing code.
 2. If `AI-HANDOVER.md` contains a continuation command, verify the current state and resume from that exact point. Do not redo completed milestones.
