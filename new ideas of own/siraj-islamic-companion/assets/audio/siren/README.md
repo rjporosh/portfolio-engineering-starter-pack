@@ -1,0 +1,1 @@
+Place only original, user-provided or properly licensed siren files here. Record source, license, attribution, checksum and permission evidence in `docs/content/CONTENT_GOVERNANCE.md`. No siren audio is bundled in this starter.

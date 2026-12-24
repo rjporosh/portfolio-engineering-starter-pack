@@ -1,0 +1,33 @@
+name: siraj
+description: A cross-platform Islamic companion for prayer-time awareness and guided learning.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  dio: ^5.8.0
+  drift: ^2.26.0
+  sqlite3_flutter_libs: ^0.5.30
+  path_provider: ^2.1.5
+  path: ^1.9.0
+  shared_preferences: ^2.5.3
+  intl: ^0.19.0
+  geolocator: ^13.0.2
+  timezone: ^0.10.0
+  flutter_local_notifications: ^18.0.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/audio/siren/
+    - assets/audio/adhan/
+    - assets/audio/recitations/

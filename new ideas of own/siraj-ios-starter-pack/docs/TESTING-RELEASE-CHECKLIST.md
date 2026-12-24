@@ -1,0 +1,15 @@
+# Testing and Release Checklist
+- [ ] Dependencies resolve reproducibly
+- [ ] Static analysis / formatting pass
+- [ ] Unit, integration and UI tests pass
+- [ ] Release build succeeds
+- [ ] No secrets or unlicensed media in artifacts
+- [ ] Bangla/English reviewed
+- [ ] Timetable source, method, timezone and freshness visible
+- [ ] OCR review and confirmation required
+- [ ] Offline schedule and duplicate-alert checks pass
+- [ ] Permission denial and revocation tested
+- [ ] Phone/tablet, portrait/landscape, large text tested
+- [ ] Privacy policy, support URL and store disclosures ready
+- [ ] Audio/content rights documented
+- [ ] Rollback and support process documented

@@ -1,0 +1,9 @@
+name: Swift package validation
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m json.tool postman/SIRAJ-Prayer-Timetable.postman_collection.json > /dev/null
+      - run: swift test

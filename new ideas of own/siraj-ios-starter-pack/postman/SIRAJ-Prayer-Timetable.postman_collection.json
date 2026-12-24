@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "SIRAJ Prayer Timetable - Exploration",
+    "_postman_id": "1d4d1c7e-1d53-4fca-a810-1e5d8a10b210",
+    "description": "Example provider request; validate terms and mapping before production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Monthly calendar by city",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aladhan.com/v1/calendarByCity/2026/12?city=Dhaka&country=Bangladesh&method=1",
+          "protocol": "https",
+          "host": [
+            "api",
+            "aladhan",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "calendarByCity",
+            "2026",
+            "12"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Dhaka"
+            },
+            {
+              "key": "country",
+              "value": "Bangladesh"
+            },
+            {
+              "key": "method",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "city",
+      "value": "Dhaka"
+    },
+    {
+      "key": "country",
+      "value": "Bangladesh"
+    },
+    {
+      "key": "method",
+      "value": "1"
+    }
+  ]
+}

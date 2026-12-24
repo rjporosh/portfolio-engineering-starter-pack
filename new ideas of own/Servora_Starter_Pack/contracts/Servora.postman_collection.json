@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Servora API Starter",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": "replace-me"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "API Meta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/meta"
+      }
+    },
+    {
+      "name": "Create Service Request (contract placeholder)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/service-requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceAddressId\": \"00000000-0000-0000-0000-000000000000\",\n  \"category\": \"Electrical\",\n  \"description\": \"Power socket is not working\"\n}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "SIRAJ \u2014 AlAdhan Prayer Times",
+    "_postman_id": "siraj-aladhan-prayer-times",
+    "description": "Starter requests for AlAdhan public prayer-time endpoints. Verify local calculation method and mosque timetable before using for alarms.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.aladhan.com/v1"
+    },
+    {
+      "key": "latitude",
+      "value": "23.8103"
+    },
+    {
+      "key": "longitude",
+      "value": "90.4125"
+    },
+    {
+      "key": "method",
+      "value": "1"
+    },
+    {
+      "key": "year",
+      "value": "2027"
+    },
+    {
+      "key": "month",
+      "value": "3"
+    },
+    {
+      "key": "date",
+      "value": "01-03-2027"
+    }
+  ],
+  "item": [
+    {
+      "name": "Monthly calendar by coordinates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/calendar?latitude={{latitude}}&longitude={{longitude}}&method={{method}}&month={{month}}&year={{year}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calendar"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "{{latitude}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{longitude}}"
+            },
+            {
+              "key": "method",
+              "value": "{{method}}"
+            },
+            {
+              "key": "month",
+              "value": "{{month}}"
+            },
+            {
+              "key": "year",
+              "value": "{{year}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('API response has data', () => pm.expect(pm.response.json()).to.have.property('data'));",
+              "pm.test('API response has status', () => pm.expect(pm.response.json()).to.have.property('status'));",
+              "if (pm.response.code === 200) { pm.environment.set('lastPrayerCalendarFetchedAt', new Date().toISOString()); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daily timings by coordinates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/timings/{{date}}?latitude={{latitude}}&longitude={{longitude}}&method={{method}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "timings",
+            "{{date}}"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "{{latitude}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{longitude}}"
+            },
+            {
+              "key": "method",
+              "value": "{{method}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Timings object exists', () => pm.expect(pm.response.json().data).to.have.property('timings'));",
+              "pm.test('Fajr and Maghrib exist', () => { const t = pm.response.json().data.timings; pm.expect(t).to.have.property('Fajr'); pm.expect(t).to.have.property('Maghrib'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calculation methods",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/methods",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "methods"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Methods response exists', () => pm.expect(pm.response.json()).to.have.property('data')); "
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
