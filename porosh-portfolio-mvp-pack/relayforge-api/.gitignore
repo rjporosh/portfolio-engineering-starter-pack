@@ -1,0 +1,22 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+ApplicationLogs/
+logs/
+*.log
+# Build artifacts
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.venv/
+__pycache__/
+.pytest_cache/
+.gradle/
+.idea/
+.vscode/
+.DS_Store
+*.keystore
+*.jks

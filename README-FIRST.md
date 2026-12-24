@@ -1,24 +1,17 @@
-# Portfolio Engineering Starter Pack
+# Portfolio Starter Pack — Full-Stack Stack-Locked Addendum (v2)
 
-This ZIP contains seven independent repository documentation starters: three backend APIs and four offline-first mobile apps.
+This addendum closes an important gap in the original starter pack: each backend now has a mandatory, named frontend and an explicit stack contract.
 
-## Recommended build order
-1. `relayforge-api` — strongest backend architecture showcase.
-2. `freshroute-api` — domain-rich marketplace and concurrency showcase.
-3. `pocketledger-android` — offline-first native mobile showcase.
-4. `documind-api` — Python document intelligence showcase.
-5. Choose one of QueueCare, FreshKeep or FieldOps based on the role you are applying for.
+## Apply this addendum
+For each matching repository folder from the original ZIP, copy that project's `STACK-LOCK.md` and `FRONTEND-SPECIFICATION.md` into the repository root. Replace its `MASTER-PROMPT.md` with the `MASTER-PROMPT-ADDENDUM.md` content appended to the existing prompt, or append the file verbatim. The agent must read these files before implementation.
 
-## Important
-These are ready-to-upload specification/documentation repositories, not finished source-code applications. Each folder can become its own GitHub repository. Upload the contents of one project folder to one empty repository, then give that repository to your coding agent together with `MASTER-PROMPT.md`.
+## Fixed mapping
+- RelayForge: NestJS API + React/Vite web console.
+- DocuMind: FastAPI + Next.js web workspace.
+- FreshRoute: Spring Boot API + Angular web application.
 
-## Git identity
-Before the first commit, run:
-`git config user.name "MD. IKRAMUL ISLAM SIDDIQUE POROSH"`
-`git config user.email "poroshdeveloper@gmail.com"`
+## Version policy
+Versions listed are target major/minor baselines based on official release information available on 2026-12-24. At project bootstrap, verify the latest stable security patch within that selected major line, then pin exact versions in lockfiles. Do not upgrade to a new major or switch libraries without a written ADR and explicit owner approval. Do not use alpha, beta, RC, canary or nightly packages.
 
-Verify with:
-`git config user.name && git config user.email`
-
-## Honest portfolio rule
-Do not publish performance claims, test pass rates, deployment badges or security/compliance claims until independently verified. A smaller working demo with reproducible evidence is stronger than seven unfinished repositories.
+## Why not pin every patch here?
+Patch releases move quickly. A fixed architecture and major line prevent stack drift; lockfiles capture exact reproducible package versions at implementation time.
